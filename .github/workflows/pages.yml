@@ -25,8 +25,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir _site
-          cp index.html style.css README.md _site/
-          cp -r src _site/
+          cp index.html style.css how-it-works.html how-it-works.css README.md _site/
+          cp -r src assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -1,0 +1,42 @@
+{
+  "model": "simplified-hex-GG-v1",
+  "runSeed": "how-ice-grows",
+  "candidateIndex": 0,
+  "candidateSeed": 2152743836,
+  "settings": {
+    "grid": 129,
+    "steps": 650,
+    "vapor": 0.55,
+    "diffusion": 0.85,
+    "threshold": 1.4,
+    "noise": 0.35,
+    "png": 768,
+    "near": 0.87,
+    "randomize": false
+  },
+  "frames": [
+    {
+      "ticks": 0,
+      "iceCells": 1
+    },
+    {
+      "ticks": 80,
+      "iceCells": 107
+    },
+    {
+      "ticks": 240,
+      "iceCells": 557
+    },
+    {
+      "ticks": 650,
+      "iceCells": 3302
+    }
+  ],
+  "comparison": {
+    "runSeed": "another-winter",
+    "candidateIndex": 0,
+    "candidateSeed": 1159425924,
+    "iceCells": 3354
+  },
+  "framing": "Same center and scale in all growth and seed-comparison images. Grid diagrams are schematic."
+}

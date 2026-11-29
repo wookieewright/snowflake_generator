@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="See how Snow Crystal Lab grows a snowflake: six-neighbor diffusion, boundary accumulation, freezing, and branching in a simplified 2D model.">
+<title>How it works · Snow Crystal Lab</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="how-it-works.css">
+</head>
+<body class="guide">
+<a class="skip-link" href="#guide-content">Skip to the guide</a>
+<header><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">❄</span> SNOW CRYSTAL LAB</a><nav aria-label="Main navigation"><a href="./">Generator</a><a href="how-it-works.html" aria-current="page">How it works</a></nav></header>
+<main id="guide-content">
+<section class="guide-hero" aria-labelledby="guide-title">
+<div><div class="eyebrow">INSIDE THE GROWTH CHAMBER</div><h1 id="guide-title">From a seed<br>to six arms.</h1><p>Vapor moves. Ice takes hold.<br>A few local rules grow a branching crystal.</p><span class="model-label">A simplified 2D model of ice growth</span></div>
+<figure class="hero-crystal"><img src="assets/how-it-works/growth-650.svg" width="400" height="400" alt="Simulated six-armed crystal with uneven, finely branched edges."><figcaption>Grown on a hexagonal lattice. No arms drawn by hand.</figcaption></figure>
+</section>
+<nav class="guide-jumps" aria-label="On this page"><a href="#local-rules">The local rules</a><a href="#growth">Watch it grow</a><a href="#noise">Order & chance</a><a href="#replay">Replay & uniqueness</a></nav>
+<section id="local-rules" class="guide-section" aria-labelledby="rules-title">
+<div class="section-heading"><div><div class="eyebrow">A CLOSER LOOK</div><h2 id="rules-title">The rules, one cell at a time.</h2></div><p>Each cell has six neighbors.<br>Every tick repeats the same cycle.</p></div>
+<ul class="state-key" aria-label="Hex-grid state legend"><li><span class="state-token vapor-token" aria-hidden="true">V</span><span><strong>Vapor</strong><br>V · outlined cell</span></li><li><span class="state-token boundary-token" aria-hidden="true">B</span><span><strong>Growing boundary</strong><br>B · hatched, dashed edge</span></li><li><span class="state-token ice-token" aria-hidden="true">I</span><span><strong>Frozen ice</strong><br>I · solid cell</span></li></ul>
+<p class="diagram-note">Magnified rule diagrams below are schematic. Boundary cells are unfrozen cells touching ice, not a separate liquid layer.</p>
+<div class="rule-grid">
+<article class="rule-card"><img src="assets/how-it-works/seed-grid.svg" width="300" height="250" alt="One solid cell labeled I at the center of 18 outlined vapor cells labeled V."><div><h3>Begin with a seed</h3><p>One frozen cell sits in a field of water vapor. All six lattice directions follow the same rules.</p></div></article>
+<article class="rule-card"><img src="assets/how-it-works/diffusion-grid.svg" width="300" height="250" alt="Dotted exchange lines connect vapor cells around the central ice cell."><div><h3>Let vapor diffuse</h3><p>Vapor levels move toward the six-neighbor average. Ice reflects vapor; the outer edge keeps supplying it.</p></div></article>
+<article class="rule-card"><img src="assets/how-it-works/boundary-grid.svg" width="300" height="250" alt="Six hatched cells labeled B form a boundary around the central solid ice cell. Vapor cells V lie outside."><div><h3>Store mass at the edge</h3><p>Boundary cells accumulate captured vapor plus a small deposition source. More than two ice neighbors add a small mass bonus.</p></div></article>
+<article class="rule-card"><img src="assets/how-it-works/freeze-grid.svg" width="300" height="250" alt="The cell to the right of the seed is now solid ice labeled I; dashed B cells surround the two-cell crystal."><div><h3>Freeze, then repeat</h3><p>At the mass threshold, a cell becomes ice. Its new neighbors join the boundary on the next tick.</p></div></article>
+</div>
+</section>
+<section id="growth" class="guide-section" aria-labelledby="growth-title">
+<div class="section-heading"><div><div class="eyebrow">ONE SEED, ONE HISTORY</div><h2 id="growth-title">The same crystal, growing.</h2></div><p>Actual simulator snapshots.<br>Same center. Same scale.</p></div>
+<div class="growth-strip">
+<figure><img src="assets/how-it-works/growth-0.svg" width="400" height="400" loading="lazy" alt="A single frozen cell at the center, marked by a dashed locator ring."><figcaption><strong>Seed · tick 0</strong><span>One ice cell. The ring marks its location.</span></figcaption></figure>
+<figure><img src="assets/how-it-works/growth-80.svg" width="400" height="400" loading="lazy" alt="At tick 80, a small crystal has formed around the original seed."><figcaption><strong>First growth · tick 80</strong><span>Nearby cells collect mass and freeze.</span></figcaption></figure>
+<figure><img src="assets/how-it-works/growth-240.svg" width="400" height="400" loading="lazy" alt="At tick 240, the same crystal has six extending arms."><figcaption><strong>Arms emerge · tick 240</strong><span>Diffusion feeds the advancing tips.</span></figcaption></figure>
+<figure><img src="assets/how-it-works/growth-650.svg" width="400" height="400" loading="lazy" alt="At tick 650, the crystal is larger, with branching along its six arms."><figcaption><strong>Branches develop · tick 650</strong><span>Repeated local growth adds finer detail.</span></figcaption></figure>
+</div>
+<div class="growth-explainer"><h3>Why six arms?</h3><p>The hexagonal lattice gives every cell six equally treated directions. Diffusion and boundary freezing can amplify that symmetry into six arms. Exposed tips can draw vapor from their surroundings while nearby branches compete for it. The model never copies one arm around a circle.</p></div>
+<p class="run-note">Run seed <code>how-ice-grows</code> · first candidate · noise 0.35 · parameter randomization off. These are simulation ticks, not physical seconds.</p>
+</section>
+<section id="noise" class="guide-section noise-section" aria-labelledby="noise-title">
+<div class="noise-copy"><div class="eyebrow">ORDER & CHANCE</div><h2 id="noise-title">Same conditions.<br>Different little decisions.</h2><p>Local noise varies how much vapor each boundary cell captures. A different seed changes those small fluctuations, giving the arms different fine details.</p><p><strong>Noise 0</strong> switches local fluctuations off. <strong>Parameter randomization</strong> is a separate control: it changes the growth conditions for each flake.</p><p class="run-note">Both images: grid 129, 650 ticks, vapor 0.55, diffusion 0.85, attachment threshold 1.4, noise 0.35. Parameter randomization is off; only the run seed changes.</p></div>
+<div class="seed-pair"><figure><img src="assets/how-it-works/growth-650.svg" width="400" height="400" loading="lazy" alt="Crystal grown with run seed how-ice-grows, showing one arrangement of small branches."><figcaption><span>Run seed</span><code>how-ice-grows</code></figcaption></figure><figure><img src="assets/how-it-works/other-seed.svg" width="400" height="400" loading="lazy" alt="Crystal with identical growth settings and run seed another-winter, showing changed branch edges and tips."><figcaption><span>Run seed</span><code>another-winter</code></figcaption></figure></div>
+</section>
+<section id="replay" class="guide-section" aria-labelledby="replay-title">
+<div class="section-heading"><div><div class="eyebrow">REPEATABLE, WITH ROOM TO EXPLORE</div><h2 id="replay-title">Save a run. Compare its shapes.</h2></div></div>
+<div class="explain-pair"><article><div class="mini-visual" aria-hidden="true"><span class="seed-symbol">✳</span><span class="seed-path">seed + settings</span><span class="seed-symbol">✳</span></div><h3>A seed is a recipe for chance</h3><p>Save the run seed <em>and</em> its settings. The seeded random generator repeats the same choices. Use <strong>Replay this run</strong>, or enter the saved seed with the same settings and leave <strong>Fresh seed on Generate</strong> off.</p><p>Workers may finish in any order, but candidates are checked in index order. Changing worker count preserves the accepted flakes and their order.</p></article>
+<article><div class="mini-visual" aria-hidden="true"><span class="outline-hex">⬡</span><span class="seed-path">align · turn · reflect</span><span class="outline-hex">⬡</span></div><h3>Different means different silhouettes</h3><p>Before styling, ice masks are centered and scaled, then compared across six rotations and their mirror images. Too much overlap with an accepted shape means rejection.</p><p>The overlap limit is the near-duplicate IoU setting. Uniqueness applies to this batch and threshold; a finite attempt budget can leave a shortfall.</p></article></div>
+</section>
+<section class="technical-callout" aria-labelledby="technical-title"><div><div class="eyebrow">GO ONE LAYER DEEPER</div><h2 id="technical-title">Curious about the math?</h2><p>This is a simplified, Gravner–Griffeath-style 2D model. It leaves out temperature, melting, latent heat, and 3D structure.</p><a href="https://github.com/wookieewright/snowflake_generator/blob/main/README.md#growth-model-and-simplifications">Read the technical model & equations</a><span class="technical-source"> · <a href="https://github.com/wookieewright/snowflake_generator/blob/main/src/model.js">See the simulator code</a></span></div><a class="back-button" href="./">Grow your own crystal</a></section>
+<footer><span>Built from vapor, not a template.</span><a href="./">Back to the generator</a></footer>
+</main></body></html>
