@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Render verification · Snow Crystal Lab</title><link rel="stylesheet" href="../style.css?v=blue-ice-1"><style>main{max-width:1200px}h1{font:40px Georgia}pre{white-space:pre-wrap;font:14px/1.7 monospace}.test-actions{display:flex;flex-wrap:wrap;gap:12px}#comparison canvas{display:block;width:100%;height:auto}.style-pair{margin:24px 0}figure{margin:0}figcaption{padding:14px}a{color:var(--accent)}</style></head><body><main><a href="../">Back to generator</a><h1>Classic & Blue ice</h1><p>The same seeded crystal in both finishes. Run the checks to measure 64-flake exports and verify the ice masks.</p><div class="test-actions"><button id="run">Run render checks</button><button id="comparison-download" disabled>Download side-by-side PNG</button><button id="report-download" disabled>Download verification JSON</button></div><pre id="log" role="status" aria-live="polite">Ready.</pre><div id="comparison"></div></main><script type="module">
+import {render,renderIce,contactSheet,png,download} from '../src/render.js?v=blue-ice-1';
+import {runBatch,manifest} from '../src/run.js?v=blue-ice-1';import {defaults} from '../src/model.js';import {signature,closest} from '../src/shape.js';import {zip} from '../src/zip.js';
+const $=id=>document.getElementById(id),out=x=>{$('log').textContent+=x+'\n';},assert=(v,msg)=>{if(!v)throw Error(msg);out('PASS '+msg);};
+let comparison,report;
+$('run').onclick=async()=>{$('run').disabled=true;$('log').textContent='';try{
+ const [flakes,sample]=await Promise.all([fetch('../examples/masks.json').then(r=>r.json()),fetch('../examples/manifest.json').then(r=>r.json())]);assert(flakes.length===64,'64 accepted fixture masks');
+ const before=JSON.stringify(flakes),accepted=[];
+ for(let i=0;i<flakes.length;i++){
+  const sig=signature(flakes[i].points),match=closest(sig,accepted);accepted.push({signature:sig});
+  const expected=sample.flakes[i].closestMatch;
+  assert((expected.iou===null&&match.index===null)||(Math.abs(expected.iou-match.score)<1e-12&&expected.acceptedIndex===match.index+1),'unchanged uniqueness score for flake '+(i+1));
+ }
+ const chosen=flakes[46],points=chosen.points;
+ // Alpha equality verifies silhouette coverage, not merely unchanged point data.
+ for(const size of [128,256,768])for(const p of [points,[[0,0],[1,0],[2,0],[3,0],[4,0],[3,1],[3,2]]]){
+  const a=renderIce(p,size,'classic'),b=renderIce(p,size,'blue-ice'),ap=a.getContext('2d').getImageData(0,0,size,size).data,bp=b.getContext('2d').getImageData(0,0,size,size).data;
+  let diff=0,colors=0;for(let i=0;i<ap.length;i+=4){if(ap[i+3]!==bp[i+3])diff++;if(ap[i]!==bp[i]||ap[i+1]!==bp[i+1]||ap[i+2]!==bp[i+2])colors++;}
+  assert(diff===0&&colors>0,'identical alpha, different color at '+size+'px ('+p.length+' cells)');a.width=b.width=0;
+ }
+ comparison=document.createElement('canvas');comparison.width=1536;comparison.height=820;const ctx=comparison.getContext('2d');ctx.fillStyle='#102330';ctx.fillRect(0,0,1536,820);
+ for(const [i,style]of ['classic','blue-ice'].entries()){ctx.drawImage(render(points,768,style),i*768,0);ctx.fillStyle='#b7d5e1';ctx.font='20px system-ui';ctx.fillText(style==='classic'?'Classic':'Blue ice',i*768+30,795);}
+ $('comparison').replaceChildren(comparison);out('Comparison: winter-garden-2026 · accepted flake 47 · candidate '+chosen.index+' · numeric seed '+chosen.seed);
+ report={sampleSeed:sample.runSeed,comparisonFlake:47,comparisonCandidateIndex:chosen.index,comparisonCandidateSeed:chosen.seed,pngSize:768,acceptedMasks:64,styles:{},userAgent:navigator.userAgent};
+ for(const style of ['classic','blue-ice']){
+  out('Exporting 64 × 768px PNGs + contact sheet + manifest: '+style+'…');await new Promise(r=>requestAnimationFrame(r));
+  const started=performance.now(),files=[];
+  for(let i=0;i<flakes.length;i++){const c=render(flakes[i].points,768,style);files.push({name:sample.flakes[i].pngFilename,blob:await png(c)});c.width=c.height=0;}
+  const sheet=contactSheet(flakes,style);assert(sheet.width===2048&&sheet.height===2272,'8 × 8 sheet for '+style);files.push({name:'contact-sheet.png',blob:await png(sheet)});sheet.width=sheet.height=0;
+  files.push({name:'manifest.json',blob:new Blob([JSON.stringify({...sample,renderStyle:style})])});const archive=await zip(files);
+  report.styles[style]={elapsedMs:performance.now()-started,zipBytes:archive.size,files:files.length};out(JSON.stringify(report.styles[style]));
+ }
+ assert(JSON.stringify(flakes)===before,'all 64 raw masks unchanged after rendering and exports');
+ const args={seed:'blue-ice-replay',settings:{...defaults,grid:65,steps:220},count:8};
+ const a=await runBatch({...args,workers:1});a.renderStyle='classic';for(const f of a.accepted)render(f.points,128,'blue-ice');a.renderStyle='blue-ice';
+ const b=await runBatch({...args,workers:4});const shapes=r=>JSON.stringify(r.accepted.map(({points,index,seed,closestMatch})=>({points,index,seed,closestMatch})));
+ assert(shapes(a)===shapes(b)&&a.rejected===b.rejected,'seed replay, order and uniqueness agree after shading (1 vs 4 workers)');
+ assert(manifest(a).renderStyle==='blue-ice','manifest records selected style');
+ report.passed=true;out('ALL CHECKS PASSED');$('comparison-download').disabled=false;$('report-download').disabled=false;
+}catch(e){out('FAIL '+e.stack);}finally{$('run').disabled=false;}};
+$('comparison-download').onclick=async()=>download(await png(comparison),'render-comparison.png');$('report-download').onclick=()=>download(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),'render-verification.json');
+</script></body></html>
