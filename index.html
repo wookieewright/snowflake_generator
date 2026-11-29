@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Grow and collect unique snow crystals with a seeded hexagonal lattice simulation, entirely in your browser."><title>Snow Crystal Lab</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="./"><span class="brand-icon">❄</span> SNOW CRYSTAL LAB</a><span class="local">BROWSER-LOCAL · NO UPLOADS</span></header>
+<main><section class="intro"><div class="eyebrow">A SMALL EXPERIMENT IN WINTER</div><h1>No two quite<br>the same.</h1><p>Grow a snow crystal from a single seed.<br>Explore the delicate space between order and chance.</p></section>
+<div class="workspace"><aside><form id="controls"><div class="panel-title">Growth chamber <span>2D / HEX</span></div>
+<label>Number of flakes<input id="count" type="number" min="1" max="256" value="1" required></label>
+<label>Run seed<div class="seed-row"><input id="seed" type="text" maxlength="128" required><button id="new-seed" type="button" class="icon" title="New seed">↻</button></div></label>
+<label class="check"><input id="fresh" type="checkbox" checked> Fresh seed on Generate</label>
+<label class="check"><input id="randomize" type="checkbox" checked> Randomize parameters per flake</label>
+<p class="hint">Parameter variation changes the growth conditions. Local noise adds detail independently.</p>
+<div class="actions"><button id="generate" class="primary">Generate</button><button type="button" id="cancel" hidden>Cancel</button></div>
+<button type="button" id="preset" class="preset">❄ &nbsp; Grow a 64-flake gallery <span>VARIED PRESET</span></button>
+<details><summary>Advanced growth settings</summary><div id="advanced"></div><p class="hint">Near-duplicate threshold is the maximum allowed silhouette IoU. Lower values demand more different shapes. Noise 0 disables local fluctuations.</p></details>
+</form><a class="method" href="README.md" target="_blank">Read the model & reproducibility notes</a></aside>
+<section class="results"><div class="result-top"><div><div class="eyebrow">YOUR CRYSTAL COLLECTION</div><h2 id="result-title">Ready to grow</h2></div><span id="run-label">HEXAGONAL LATTICE</span></div><div id="empty" class="empty"><div class="crystal">❄</div><p>A little order. A little chance.</p><span>Generate your first snow crystal.</span></div><div id="gallery" class="gallery single"></div><div class="status-area"><progress id="progress" value="0" max="1"></progress><p id="status" role="status" aria-live="polite">Everything happens on your device.</p><p id="used-seed" class="hint"></p></div><div class="downloads"><button id="zip" disabled>Download collection ZIP</button><button id="sheet" disabled>Contact sheet PNG</button><button id="replay" disabled>Replay this run</button></div></section></div>
+<footer><span>Built from vapor, not a template.</span><span>Six neighbors. Endless possibilities.</span></footer></main><script type="module" src="src/app.js"></script></body></html>

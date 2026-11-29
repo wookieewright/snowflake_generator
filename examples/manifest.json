@@ -1,0 +1,1508 @@
+{
+  "formatVersion": 1,
+  "model": "simplified-hex-GG-v1",
+  "prng": "FNV-1a + Mulberry32",
+  "runSeed": "winter-garden-2026",
+  "effectiveSettings": {
+    "grid": 129,
+    "steps": 650,
+    "vapor": 0.55,
+    "diffusion": 0.85,
+    "threshold": 1.4,
+    "noise": 0.12,
+    "png": 768,
+    "near": 0.87,
+    "randomize": true
+  },
+  "workerCount": 8,
+  "requested": 64,
+  "accepted": 64,
+  "rejected": 80,
+  "attempts": 144,
+  "attemptBudget": 1280,
+  "elapsedMs": 21199.446976,
+  "cancelled": false,
+  "shortfall": 0,
+  "uniqueness": "Current batch; maximum D6-normalized silhouette IoU must be below threshold",
+  "flakes": [
+    {
+      "candidateIndex": 0,
+      "seed": 3432507989,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 438,
+        "vapor": 0.540295917307958,
+        "diffusion": 0.6049437901936472,
+        "threshold": 1.2958454709500073,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0009437217192724347,
+        "relaxation": 0.0019510582415387034
+      },
+      "closestMatch": {
+        "acceptedIndex": null,
+        "iou": null
+      },
+      "pngFilename": "snowflake-001.png",
+      "iceCells": 864
+    },
+    {
+      "candidateIndex": 1,
+      "seed": 3415730370,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 434,
+        "vapor": 0.6602295445045456,
+        "diffusion": 0.8551590464543551,
+        "threshold": 1.808653125911951,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.006039661850314588,
+        "relaxation": 0.004836139816325157
+      },
+      "closestMatch": {
+        "acceptedIndex": 1,
+        "iou": 0.7705202312138728
+      },
+      "pngFilename": "snowflake-002.png",
+      "iceCells": 1166
+    },
+    {
+      "candidateIndex": 2,
+      "seed": 3398952751,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 846,
+        "vapor": 0.5642586682224646,
+        "diffusion": 0.5512936217593961,
+        "threshold": 1.9055478416383267,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0068183544321451335,
+        "relaxation": 0.004178113471716642
+      },
+      "closestMatch": {
+        "acceptedIndex": 2,
+        "iou": 0.8452256033578174
+      },
+      "pngFilename": "snowflake-003.png",
+      "iceCells": 1186
+    },
+    {
+      "candidateIndex": 4,
+      "seed": 3365397513,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 540,
+        "vapor": 0.619633910479024,
+        "diffusion": 0.7939475457766094,
+        "threshold": 1.5813491553068162,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.003555640107719228,
+        "relaxation": 0.011202601046534255
+      },
+      "closestMatch": {
+        "acceptedIndex": 2,
+        "iou": 0.8504297994269341
+      },
+      "pngFilename": "snowflake-004.png",
+      "iceCells": 1912
+    },
+    {
+      "candidateIndex": 5,
+      "seed": 3348619894,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 522,
+        "vapor": 0.4387002435978502,
+        "diffusion": 0.9146092602284626,
+        "threshold": 2.1239307336509228,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.003495874089468271,
+        "relaxation": 0.012868263500276953
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8088300220750552
+      },
+      "pngFilename": "snowflake-005.png",
+      "iceCells": 344
+    },
+    {
+      "candidateIndex": 7,
+      "seed": 3315064656,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 640,
+        "vapor": 0.737030946649611,
+        "diffusion": 0.5646360176848249,
+        "threshold": 1.5113154016435146,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00241856148224324,
+        "relaxation": 0.011934496174799279
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.7919299951385513
+      },
+      "pngFilename": "snowflake-006.png",
+      "iceCells": 4522
+    },
+    {
+      "candidateIndex": 8,
+      "seed": 3566728941,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 872,
+        "vapor": 0.7188151032896712,
+        "diffusion": 0.9406405308051036,
+        "threshold": 2.123082836344838,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.005942754807742313,
+        "relaxation": 0.0012685443030204624
+      },
+      "closestMatch": {
+        "acceptedIndex": 4,
+        "iou": 0.8190751445086705
+      },
+      "pngFilename": "snowflake-007.png",
+      "iceCells": 3162
+    },
+    {
+      "candidateIndex": 10,
+      "seed": 1914942710,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 901,
+        "vapor": 0.5535342508228496,
+        "diffusion": 0.8777783225290477,
+        "threshold": 1.1642238322645426,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0028211429638788105,
+        "relaxation": 0.013441867626970633
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.7938446507083536
+      },
+      "pngFilename": "snowflake-008.png",
+      "iceCells": 5285
+    },
+    {
+      "candidateIndex": 11,
+      "seed": 1931720329,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 775,
+        "vapor": 0.2965667626122013,
+        "diffusion": 0.6182604690780864,
+        "threshold": 2.111326661705971,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0020275234201923014,
+        "relaxation": 0.012933845923980697
+      },
+      "closestMatch": {
+        "acceptedIndex": 5,
+        "iou": 0.7469441691443673
+      },
+      "pngFilename": "snowflake-009.png",
+      "iceCells": 179
+    },
+    {
+      "candidateIndex": 12,
+      "seed": 1881387472,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 688,
+        "vapor": 0.6962057561613619,
+        "diffusion": 0.7685611941269599,
+        "threshold": 2.181033895537257,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0029682425241917376,
+        "relaxation": 0.0005176152766216546
+      },
+      "closestMatch": {
+        "acceptedIndex": 4,
+        "iou": 0.8208864602307225
+      },
+      "pngFilename": "snowflake-010.png",
+      "iceCells": 978
+    },
+    {
+      "candidateIndex": 17,
+      "seed": 1965275567,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 817,
+        "vapor": 0.6496076354524121,
+        "diffusion": 0.8861416456406005,
+        "threshold": 1.5862865060567857,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.006536344456160441,
+        "relaxation": 0.013427962335990742
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8387096774193549
+      },
+      "pngFilename": "snowflake-011.png",
+      "iceCells": 5333
+    },
+    {
+      "candidateIndex": 18,
+      "seed": 2049163662,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 554,
+        "vapor": 0.658293834188953,
+        "diffusion": 0.7713481619488448,
+        "threshold": 1.9828386541455985,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.005063086559763178,
+        "relaxation": 0.006663894894300028
+      },
+      "closestMatch": {
+        "acceptedIndex": 4,
+        "iou": 0.8684516880093132
+      },
+      "pngFilename": "snowflake-012.png",
+      "iceCells": 1043
+    },
+    {
+      "candidateIndex": 20,
+      "seed": 203478477,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 639,
+        "vapor": 0.5059747969498858,
+        "diffusion": 0.6691769621451386,
+        "threshold": 1.4996639881283045,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.002168721119593829,
+        "relaxation": 0.0034010736155323682
+      },
+      "closestMatch": {
+        "acceptedIndex": 12,
+        "iou": 0.8667459845330161
+      },
+      "pngFilename": "snowflake-013.png",
+      "iceCells": 994
+    },
+    {
+      "candidateIndex": 21,
+      "seed": 186700858,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 561,
+        "vapor": 0.47065249900333583,
+        "diffusion": 0.5836643856484444,
+        "threshold": 0.8117960557341576,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.001356825152318925,
+        "relaxation": 0.006516526336781681
+      },
+      "closestMatch": {
+        "acceptedIndex": 8,
+        "iou": 0.7392280071813285
+      },
+      "pngFilename": "snowflake-014.png",
+      "iceCells": 5569
+    },
+    {
+      "candidateIndex": 23,
+      "seed": 153145620,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 744,
+        "vapor": 0.38808114256244153,
+        "diffusion": 0.5506374282296748,
+        "threshold": 0.8025964114814997,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.003733673288859427,
+        "relaxation": 0.004195873627904802
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.7903890160183067
+      },
+      "pngFilename": "snowflake-015.png",
+      "iceCells": 5992
+    },
+    {
+      "candidateIndex": 24,
+      "seed": 136368001,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 598,
+        "vapor": 0.694952166872099,
+        "diffusion": 0.7948331914958544,
+        "threshold": 1.4014794077724217,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.005952649140404538,
+        "relaxation": 0.003168390851933509
+      },
+      "closestMatch": {
+        "acceptedIndex": 15,
+        "iou": 0.7749667110519307
+      },
+      "pngFilename": "snowflake-016.png",
+      "iceCells": 5285
+    },
+    {
+      "candidateIndex": 25,
+      "seed": 119590382,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 696,
+        "vapor": 0.7170716569526121,
+        "diffusion": 0.8075769710703753,
+        "threshold": 1.18321741707623,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.005847741003939882,
+        "relaxation": 0.005261147377314046
+      },
+      "closestMatch": {
+        "acceptedIndex": 15,
+        "iou": 0.7636217948717948
+      },
+      "pngFilename": "snowflake-017.png",
+      "iceCells": 6299
+    },
+    {
+      "candidateIndex": 27,
+      "seed": 86035144,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 509,
+        "vapor": 0.45897372043691576,
+        "diffusion": 0.6819413772318512,
+        "threshold": 1.4776721194386482,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0016092475779820236,
+        "relaxation": 0.0021517325076274574
+      },
+      "closestMatch": {
+        "acceptedIndex": 12,
+        "iou": 0.8621683967704729
+      },
+      "pngFilename": "snowflake-018.png",
+      "iceCells": 490
+    },
+    {
+      "candidateIndex": 29,
+      "seed": 52479906,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 506,
+        "vapor": 0.6045621819794178,
+        "diffusion": 0.8196288515697234,
+        "threshold": 1.0174811575561762,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00023597531407140197,
+        "relaxation": 0.005757543883519247
+      },
+      "closestMatch": {
+        "acceptedIndex": 17,
+        "iou": 0.7224601012066952
+      },
+      "pngFilename": "snowflake-019.png",
+      "iceCells": 5185
+    },
+    {
+      "candidateIndex": 34,
+      "seed": 35555192,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 529,
+        "vapor": 0.329521564533934,
+        "diffusion": 0.9232101883972064,
+        "threshold": 2.264990136027336,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00035473559144884347,
+        "relaxation": 0.0063735691539477555
+      },
+      "closestMatch": {
+        "acceptedIndex": 5,
+        "iou": 0.8648077735530207
+      },
+      "pngFilename": "snowflake-020.png",
+      "iceCells": 121
+    },
+    {
+      "candidateIndex": 38,
+      "seed": 4263412012,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 563,
+        "vapor": 0.41417550528422,
+        "diffusion": 0.7929194466792979,
+        "threshold": 1.0466239310801029,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0031200883743353193,
+        "relaxation": 0.001592513961950317
+      },
+      "closestMatch": {
+        "acceptedIndex": 12,
+        "iou": 0.8030218242865137
+      },
+      "pngFilename": "snowflake-021.png",
+      "iceCells": 2104
+    },
+    {
+      "candidateIndex": 39,
+      "seed": 4280189631,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 748,
+        "vapor": 0.5814348133280873,
+        "diffusion": 0.7314307490247303,
+        "threshold": 1.0841082740575074,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0021970381719060243,
+        "relaxation": 0.005061490056104958
+      },
+      "closestMatch": {
+        "acceptedIndex": 15,
+        "iou": 0.7385732592909013
+      },
+      "pngFilename": "snowflake-022.png",
+      "iceCells": 5218
+    },
+    {
+      "candidateIndex": 40,
+      "seed": 1852859,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 432,
+        "vapor": 0.42397176299709827,
+        "diffusion": 0.6326694018323906,
+        "threshold": 0.8426213424652815,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0034165877660736446,
+        "relaxation": 0.012164581739343702
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8343558282208589
+      },
+      "pngFilename": "snowflake-023.png",
+      "iceCells": 3675
+    },
+    {
+      "candidateIndex": 41,
+      "seed": 4280042536,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 463,
+        "vapor": 0.7068727507721633,
+        "diffusion": 0.9014088250347414,
+        "threshold": 1.265773741900921,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.004344486256595701,
+        "relaxation": 0.009058297220617533
+      },
+      "closestMatch": {
+        "acceptedIndex": 15,
+        "iou": 0.774429616874731
+      },
+      "pngFilename": "snowflake-024.png",
+      "iceCells": 5615
+    },
+    {
+      "candidateIndex": 44,
+      "seed": 68963335,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 909,
+        "vapor": 0.6253437720006332,
+        "diffusion": 0.7943025858025067,
+        "threshold": 1.23011413551867,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.004041197270015255,
+        "relaxation": 0.00033636420615948734
+      },
+      "closestMatch": {
+        "acceptedIndex": 23,
+        "iou": 0.7565526432696579
+      },
+      "pngFilename": "snowflake-025.png",
+      "iceCells": 4740
+    },
+    {
+      "candidateIndex": 45,
+      "seed": 52185716,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 650,
+        "vapor": 0.6577542388113216,
+        "diffusion": 0.9689919968368486,
+        "threshold": 1.603579057008028,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0074427433060947805,
+        "relaxation": 0.009270787438144907
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8355957767722474
+      },
+      "pngFilename": "snowflake-026.png",
+      "iceCells": 5257
+    },
+    {
+      "candidateIndex": 47,
+      "seed": 85740954,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 607,
+        "vapor": 0.6264755091397092,
+        "diffusion": 0.571807294501923,
+        "threshold": 1.4666594579815864,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.002337351656937972,
+        "relaxation": 0.0057606967259198425
+      },
+      "closestMatch": {
+        "acceptedIndex": 4,
+        "iou": 0.8331381733021077
+      },
+      "pngFilename": "snowflake-027.png",
+      "iceCells": 1965
+    },
+    {
+      "candidateIndex": 48,
+      "seed": 4162599203,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 812,
+        "vapor": 0.6512326179072261,
+        "diffusion": 0.8169682145351544,
+        "threshold": 1.226326559856534,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.003506231233524159,
+        "relaxation": 0.003976863340940326
+      },
+      "closestMatch": {
+        "acceptedIndex": 23,
+        "iou": 0.756140350877193
+      },
+      "pngFilename": "snowflake-028.png",
+      "iceCells": 5128
+    },
+    {
+      "candidateIndex": 49,
+      "seed": 4145821584,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 525,
+        "vapor": 0.6696874152403325,
+        "diffusion": 0.6786092304158956,
+        "threshold": 1.0568955238908528,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0013454138052649799,
+        "relaxation": 0.0147308644966688
+      },
+      "closestMatch": {
+        "acceptedIndex": 17,
+        "iou": 0.7796143250688705
+      },
+      "pngFilename": "snowflake-029.png",
+      "iceCells": 6144
+    },
+    {
+      "candidateIndex": 52,
+      "seed": 2014916876,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 478,
+        "vapor": 0.41870116582140326,
+        "diffusion": 0.6722827239194885,
+        "threshold": 1.9738178726285696,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0059082107019610705,
+        "relaxation": 0.012828006445197389
+      },
+      "closestMatch": {
+        "acceptedIndex": 9,
+        "iou": 0.8477975016436555
+      },
+      "pngFilename": "snowflake-030.png",
+      "iceCells": 288
+    },
+    {
+      "candidateIndex": 60,
+      "seed": 1947659305,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 448,
+        "vapor": 0.6952407074859366,
+        "diffusion": 0.7379333291319199,
+        "threshold": 1.9552074149250984,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0014191347490530462,
+        "relaxation": 0.0050881581986323
+      },
+      "closestMatch": {
+        "acceptedIndex": 13,
+        "iou": 0.8630573248407644
+      },
+      "pngFilename": "snowflake-031.png",
+      "iceCells": 686
+    },
+    {
+      "candidateIndex": 62,
+      "seed": 1914104067,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 448,
+        "vapor": 0.30896707775536925,
+        "diffusion": 0.6648469696636312,
+        "threshold": 1.6399540562182664,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0057412583723664284,
+        "relaxation": 0.000297561603365466
+      },
+      "closestMatch": {
+        "acceptedIndex": 30,
+        "iou": 0.8604060913705583
+      },
+      "pngFilename": "snowflake-032.png",
+      "iceCells": 184
+    },
+    {
+      "candidateIndex": 64,
+      "seed": 2014769781,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 438,
+        "vapor": 0.7313233168097213,
+        "diffusion": 0.8933072400512174,
+        "threshold": 1.9029495116323232,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00345951651618816,
+        "relaxation": 0.005513695555273443
+      },
+      "closestMatch": {
+        "acceptedIndex": 12,
+        "iou": 0.8461538461538461
+      },
+      "pngFilename": "snowflake-033.png",
+      "iceCells": 1319
+    },
+    {
+      "candidateIndex": 66,
+      "seed": 1981214543,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 662,
+        "vapor": 0.6786847020266578,
+        "diffusion": 0.9373627339256927,
+        "threshold": 0.9683141868561507,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.003871479097474367,
+        "relaxation": 0.007445258523803204
+      },
+      "closestMatch": {
+        "acceptedIndex": 30,
+        "iou": 0.7900037299515106
+      },
+      "pngFilename": "snowflake-034.png",
+      "iceCells": 5980
+    },
+    {
+      "candidateIndex": 67,
+      "seed": 1964436924,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 694,
+        "vapor": 0.7027587558841333,
+        "diffusion": 0.9317748572910205,
+        "threshold": 0.8894387416541577,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0029379252442624424,
+        "relaxation": 0.012179077137261629
+      },
+      "closestMatch": {
+        "acceptedIndex": 9,
+        "iou": 0.8306628966383914
+      },
+      "pngFilename": "snowflake-035.png",
+      "iceCells": 7989
+    },
+    {
+      "candidateIndex": 70,
+      "seed": 1846846496,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 761,
+        "vapor": 0.30525606125593185,
+        "diffusion": 0.6420711729675532,
+        "threshold": 1.7285260412842036,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0009696979256346822,
+        "relaxation": 0.0014991905575152487
+      },
+      "closestMatch": {
+        "acceptedIndex": 18,
+        "iou": 0.8305084745762712
+      },
+      "pngFilename": "snowflake-036.png",
+      "iceCells": 175
+    },
+    {
+      "candidateIndex": 72,
+      "seed": 1880401734,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 859,
+        "vapor": 0.42228587134741247,
+        "diffusion": 0.9686349749099463,
+        "threshold": 1.7606631115078926,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0013693911242764446,
+        "relaxation": 0.0007465657463762909
+      },
+      "closestMatch": {
+        "acceptedIndex": 31,
+        "iou": 0.8509803921568627
+      },
+      "pngFilename": "snowflake-037.png",
+      "iceCells": 724
+    },
+    {
+      "candidateIndex": 73,
+      "seed": 1897179353,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 857,
+        "vapor": 0.595216910704039,
+        "diffusion": 0.7026705708121881,
+        "threshold": 1.0760987635701895,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0061472548852674665,
+        "relaxation": 0.011361868124222383
+      },
+      "closestMatch": {
+        "acceptedIndex": 30,
+        "iou": 0.8133881824981302
+      },
+      "pngFilename": "snowflake-038.png",
+      "iceCells": 6628
+    },
+    {
+      "candidateIndex": 74,
+      "seed": 1913956972,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 805,
+        "vapor": 0.4346082081319764,
+        "diffusion": 0.9070647796965204,
+        "threshold": 1.2991460122168064,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.003229083731025458,
+        "relaxation": 0.003544911739882082
+      },
+      "closestMatch": {
+        "acceptedIndex": 12,
+        "iou": 0.8660869565217392
+      },
+      "pngFilename": "snowflake-039.png",
+      "iceCells": 2511
+    },
+    {
+      "candidateIndex": 76,
+      "seed": 1947512210,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 880,
+        "vapor": 0.6177978201303631,
+        "diffusion": 0.6907467780518346,
+        "threshold": 0.88461710549891,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0051317401563748715,
+        "relaxation": 0.01284166872384958
+      },
+      "closestMatch": {
+        "acceptedIndex": 35,
+        "iou": 0.8574821852731591
+      },
+      "pngFilename": "snowflake-040.png",
+      "iceCells": 7753
+    },
+    {
+      "candidateIndex": 79,
+      "seed": 1997845067,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 837,
+        "vapor": 0.6741809295490384,
+        "diffusion": 0.7243216046364979,
+        "threshold": 1.4900251857936382,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.007499518939573318,
+        "relaxation": 0.010799971225205809
+      },
+      "closestMatch": {
+        "acceptedIndex": 23,
+        "iou": 0.8261065943992774
+      },
+      "pngFilename": "snowflake-041.png",
+      "iceCells": 5901
+    },
+    {
+      "candidateIndex": 81,
+      "seed": 2268699732,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 720,
+        "vapor": 0.6672068404732272,
+        "diffusion": 0.7184470582171344,
+        "threshold": 1.8460439950227736,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00789869186426513,
+        "relaxation": 0.00018822424113750457
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.844925296239052
+      },
+      "pngFilename": "snowflake-042.png",
+      "iceCells": 2392
+    },
+    {
+      "candidateIndex": 88,
+      "seed": 2151256399,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 450,
+        "vapor": 0.35576399823185056,
+        "diffusion": 0.9532003291766159,
+        "threshold": 1.2057775989174844,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0011155803570523858,
+        "relaxation": 0.00010632778750732541
+      },
+      "closestMatch": {
+        "acceptedIndex": 13,
+        "iou": 0.8054499366286438
+      },
+      "pngFilename": "snowflake-043.png",
+      "iceCells": 475
+    },
+    {
+      "candidateIndex": 89,
+      "seed": 2134478780,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 589,
+        "vapor": 0.6728211924200878,
+        "diffusion": 0.6771328747854568,
+        "threshold": 1.0397588089108467,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.007303592242393643,
+        "relaxation": 0.004465053471503779
+      },
+      "closestMatch": {
+        "acceptedIndex": 40,
+        "iou": 0.8527542372881356
+      },
+      "pngFilename": "snowflake-044.png",
+      "iceCells": 7082
+    },
+    {
+      "candidateIndex": 91,
+      "seed": 2201442161,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 548,
+        "vapor": 0.5073840387631208,
+        "diffusion": 0.9294527024612762,
+        "threshold": 0.9764774538576604,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0064143414716236295,
+        "relaxation": 0.003583007556153461
+      },
+      "closestMatch": {
+        "acceptedIndex": 38,
+        "iou": 0.7969709373720835
+      },
+      "pngFilename": "snowflake-045.png",
+      "iceCells": 6003
+    },
+    {
+      "candidateIndex": 93,
+      "seed": 2167886923,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 811,
+        "vapor": 0.43945656390860677,
+        "diffusion": 0.8198050368693657,
+        "threshold": 2.269477866217494,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.004494796501146629,
+        "relaxation": 0.005006162562640384
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8693181818181818
+      },
+      "pngFilename": "snowflake-046.png",
+      "iceCells": 481
+    },
+    {
+      "candidateIndex": 94,
+      "seed": 2251775018,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 465,
+        "vapor": 0.6394229019060731,
+        "diffusion": 0.8670416728593409,
+        "threshold": 0.8353741571307183,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.002400812435289845,
+        "relaxation": 0.002458249692572281
+      },
+      "closestMatch": {
+        "acceptedIndex": 40,
+        "iou": 0.8575418994413407
+      },
+      "pngFilename": "snowflake-047.png",
+      "iceCells": 6763
+    },
+    {
+      "candidateIndex": 98,
+      "seed": 2050443590,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 854,
+        "vapor": 0.388168157893233,
+        "diffusion": 0.7267311904695817,
+        "threshold": 1.0740239799022675,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00660493096136488,
+        "relaxation": 0.002661018708022311
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8661108386463953
+      },
+      "pngFilename": "snowflake-048.png",
+      "iceCells": 4397
+    },
+    {
+      "candidateIndex": 99,
+      "seed": 2067221209,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 606,
+        "vapor": 0.4095993663650006,
+        "diffusion": 0.9144096645875834,
+        "threshold": 1.0608807869255543,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.005888482147036121,
+        "relaxation": 0.002039154195226729
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8545727136431784
+      },
+      "pngFilename": "snowflake-049.png",
+      "iceCells": 3540
+    },
+    {
+      "candidateIndex": 102,
+      "seed": 1916113036,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 469,
+        "vapor": 0.6896330375457183,
+        "diffusion": 0.7200977379456163,
+        "threshold": 1.4507531356066465,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.002849496897123754,
+        "relaxation": 0.0105162379599642
+      },
+      "closestMatch": {
+        "acceptedIndex": 11,
+        "iou": 0.7843530591775326
+      },
+      "pngFilename": "snowflake-050.png",
+      "iceCells": 3099
+    },
+    {
+      "candidateIndex": 105,
+      "seed": 1899335417,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 673,
+        "vapor": 0.39696370030287653,
+        "diffusion": 0.7239479808835313,
+        "threshold": 0.8204660344868899,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.007950396049860866,
+        "relaxation": 0.009026978752808645
+      },
+      "closestMatch": {
+        "acceptedIndex": 30,
+        "iou": 0.8390630902908953
+      },
+      "pngFilename": "snowflake-051.png",
+      "iceCells": 6942
+    },
+    {
+      "candidateIndex": 109,
+      "seed": 2100666845,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 765,
+        "vapor": 0.6307381868828088,
+        "diffusion": 0.6158794891089201,
+        "threshold": 1.1390107464045287,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0015857557895127686,
+        "relaxation": 0.008984730209922418
+      },
+      "closestMatch": {
+        "acceptedIndex": 51,
+        "iou": 0.7756543415039469
+      },
+      "pngFilename": "snowflake-052.png",
+      "iceCells": 5466
+    },
+    {
+      "candidateIndex": 116,
+      "seed": 3714733,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 809,
+        "vapor": 0.6893921341979876,
+        "diffusion": 0.9383468400803394,
+        "threshold": 1.6598192144185304,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0061015006775967775,
+        "relaxation": 0.0022212175000458955
+      },
+      "closestMatch": {
+        "acceptedIndex": 11,
+        "iou": 0.7845998993457474
+      },
+      "pngFilename": "snowflake-053.png",
+      "iceCells": 4806
+    },
+    {
+      "candidateIndex": 117,
+      "seed": 4281904410,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 528,
+        "vapor": 0.2855349873425439,
+        "diffusion": 0.9352170367026702,
+        "threshold": 2.218856082856655,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.002910167900240049,
+        "relaxation": 0.002726795382332057
+      },
+      "closestMatch": {
+        "acceptedIndex": 32,
+        "iou": 0.8366834170854272
+      },
+      "pngFilename": "snowflake-054.png",
+      "iceCells": 115
+    },
+    {
+      "candidateIndex": 118,
+      "seed": 4063795363,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 841,
+        "vapor": 0.5541020986856893,
+        "diffusion": 0.9582715670927427,
+        "threshold": 1.5608273699879645,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.004956586297694594,
+        "relaxation": 0.009847967242822052
+      },
+      "closestMatch": {
+        "acceptedIndex": 12,
+        "iou": 0.8494143892916899
+      },
+      "pngFilename": "snowflake-055.png",
+      "iceCells": 4102
+    },
+    {
+      "candidateIndex": 120,
+      "seed": 1748042656,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 516,
+        "vapor": 0.5558180261868984,
+        "diffusion": 0.8842123971320689,
+        "threshold": 0.8297680374234915,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00302147288993001,
+        "relaxation": 0.008807821510126814
+      },
+      "closestMatch": {
+        "acceptedIndex": 40,
+        "iou": 0.8323802716225875
+      },
+      "pngFilename": "snowflake-056.png",
+      "iceCells": 6781
+    },
+    {
+      "candidateIndex": 124,
+      "seed": 1815153132,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 567,
+        "vapor": 0.6699501718394458,
+        "diffusion": 0.8790666468208657,
+        "threshold": 1.848515785485506,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.003206387752015144,
+        "relaxation": 0.0007546581386122852
+      },
+      "closestMatch": {
+        "acceptedIndex": 13,
+        "iou": 0.8091414453366276
+      },
+      "pngFilename": "snowflake-057.png",
+      "iceCells": 1416
+    },
+    {
+      "candidateIndex": 125,
+      "seed": 1831930751,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 507,
+        "vapor": 0.6143422210589051,
+        "diffusion": 0.6584355273516849,
+        "threshold": 1.0096167247742414,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0007424502070993186,
+        "relaxation": 0.007413983163423836
+      },
+      "closestMatch": {
+        "acceptedIndex": 51,
+        "iou": 0.7840585603904026
+      },
+      "pngFilename": "snowflake-058.png",
+      "iceCells": 5531
+    },
+    {
+      "candidateIndex": 127,
+      "seed": 1865485989,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 448,
+        "vapor": 0.5024498343700543,
+        "diffusion": 0.5849527252372355,
+        "threshold": 1.2508102558553218,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.005378636304428801,
+        "relaxation": 0.0011789482750464231
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8621227887617066
+      },
+      "pngFilename": "snowflake-059.png",
+      "iceCells": 1145
+    },
+    {
+      "candidateIndex": 130,
+      "seed": 1848855465,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 604,
+        "vapor": 0.7190972806420177,
+        "diffusion": 0.9535869654151611,
+        "threshold": 1.3737753581255674,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.007969193944195286,
+        "relaxation": 0.0022907034738454965
+      },
+      "closestMatch": {
+        "acceptedIndex": 51,
+        "iou": 0.7984981226533167
+      },
+      "pngFilename": "snowflake-060.png",
+      "iceCells": 5368
+    },
+    {
+      "candidateIndex": 136,
+      "seed": 1882410703,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 897,
+        "vapor": 0.34207956900354475,
+        "diffusion": 0.892480838985648,
+        "threshold": 1.0026617288589477,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00593097113724798,
+        "relaxation": 0.0005617389874532819
+      },
+      "closestMatch": {
+        "acceptedIndex": 3,
+        "iou": 0.8610152784622968
+      },
+      "pngFilename": "snowflake-061.png",
+      "iceCells": 4872
+    },
+    {
+      "candidateIndex": 138,
+      "seed": 1983076417,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 738,
+        "vapor": 0.650599961867556,
+        "diffusion": 0.780721364938654,
+        "threshold": 1.2645397745072842,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.0026953620028682054,
+        "relaxation": 0.012759931274922564
+      },
+      "closestMatch": {
+        "acceptedIndex": 23,
+        "iou": 0.7790749887741356
+      },
+      "pngFilename": "snowflake-062.png",
+      "iceCells": 5353
+    },
+    {
+      "candidateIndex": 139,
+      "seed": 1966298798,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 759,
+        "vapor": 0.6073126236442477,
+        "diffusion": 0.9151374835753814,
+        "threshold": 1.5888855401426554,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.003934828973328695,
+        "relaxation": 0.008161235359730198
+      },
+      "closestMatch": {
+        "acceptedIndex": 2,
+        "iou": 0.828116419549698
+      },
+      "pngFilename": "snowflake-063.png",
+      "iceCells": 4102
+    },
+    {
+      "candidateIndex": 143,
+      "seed": 1799361251,
+      "effectiveSettings": {
+        "grid": 129,
+        "steps": 562,
+        "vapor": 0.6839160594390705,
+        "diffusion": 0.876981714728754,
+        "threshold": 1.7926857594400643,
+        "noise": 0.12,
+        "png": 768,
+        "near": 0.87,
+        "randomize": true,
+        "deposition": 0.00040123514337465167,
+        "relaxation": 0.008903391722124069
+      },
+      "closestMatch": {
+        "acceptedIndex": 10,
+        "iou": 0.833756345177665
+      },
+      "pngFilename": "snowflake-064.png",
+      "iceCells": 1718
+    }
+  ],
+  "closestAcceptedPair": {
+    "iou": 0.8693181818181818,
+    "pair": [
+      3,
+      46
+    ]
+  }
+}
