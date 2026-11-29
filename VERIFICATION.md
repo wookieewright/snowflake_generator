@@ -40,3 +40,7 @@ Browser interaction checks **could not be completed**. The managed preview first
 Consequently the main-interface Generate, batch gallery layout, cancellation button, individual PNG, sheet PNG and ZIP download clicks remain **unverified in a live browser**. `tests/browser.html` is supplied for browser-side worker, replay, D6, cancellation, Canvas PNG, sheet geometry and ZIP smoke checks when served over HTTP; it has not been executed here. The browser test's sheet geometry uses repeated fixtures and does not claim 64 unique flakes; the separate recorded example above contains 64 accepted masks.
 
 GitHub Pages deployment is provided as a workflow and documented setup. Hosting was not enabled automatically for this private repository.
+
+## GitHub delivery check
+
+Pushed to `wookieewright/snowflake_generator` on `main`. GitHub Actions independently passed `npm test` under Node 22. The initial deployment run then stopped at `actions/configure-pages`: “Get Pages site failed … verify that the repository has Pages enabled and configured to build using GitHub Actions … Not Found.” Enable Pages in repository settings and rerun the workflow to publish; this is repository setup, not a failed application test.
