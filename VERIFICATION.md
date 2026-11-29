@@ -44,3 +44,30 @@ GitHub Pages deployment is provided as a workflow and documented setup. Hosting 
 ## GitHub delivery check
 
 Pushed to `wookieewright/snowflake_generator` on `main`. GitHub Actions independently passed `npm test` under Node 22. The initial deployment run then stopped at `actions/configure-pages`: “Get Pages site failed … verify that the repository has Pages enabled and configured to build using GitHub Actions … Not Found.” Enable Pages in repository settings and rerun the workflow to publish; this is repository setup, not a failed application test.
+
+## Blue ice render verification (2026-11-29)
+
+Reference: the main generator's blue-and-white snowflake glyph in its initial empty state. Classic remains the default. Blue ice uses the same ice path and framing, with a pale directional surface gradient, a blue inverse-mask edge pass, a displaced white highlight pass, and one final silhouette clip. No simulation or shape-comparison rules changed.
+
+The deployed `tests/render.html` was exercised in Chrome 156 on Linux. It passed:
+
+- Exact per-pixel alpha equality between Classic and Blue ice at 128, 256 and 768 px, on a 6,763-cell branched flake and a narrow seven-cell fixture. RGB differs; exterior coverage and thin branches do not.
+- Recalculation of every closest-match score and earlier-match index for the 64 accepted masks in `examples/masks.json`, matching the original manifest exactly.
+- Unchanged serialized raw masks after all rendering/export operations.
+- Seed replay and equality of accepted masks, candidate seeds, order, rejection counts and closest-match scores across one-worker and four-worker runs after shading.
+- Manifest selection of `blue-ice`.
+
+Benchmark: the same 64 distinct accepted masks from `winter-garden-2026`, rendered and encoded sequentially as 64 individual **768 × 768** PNGs plus the **2048 × 2272** contact sheet and JSON manifest, then packed into a 66-file ZIP. Simulation time is excluded. One browser measurement, not a cross-device performance guarantee:
+
+| Finish | Complete export time | ZIP bytes |
+| --- | ---: | ---: |
+| Classic | 10,882.5 ms | 5,265,174 |
+| Blue ice | 13,779.5 ms | 18,008,082 |
+
+The shading/encoding difference is about 2.9 seconds for 64 flakes in this environment. The gradient creates more PNG data than the flat fill. Timings and browser identity are saved in `examples/render-verification.json`.
+
+`examples/render-comparison.png` is the actual browser Canvas side-by-side export of accepted flake 47, candidate index 94, seed 2251775018. It was opened and inspected: the Blue ice finish adds a restrained blue inner contour and soft white directional light while keeping the small branches visible.
+
+Generator UI checks: generated seed `blue-ice-finish`, switched its completed result from Classic to Blue ice, and opened its inline comparison without changing seed, accepted count, attempts, rejection count or recorded simulation time. Individual Blue ice PNG and contact-sheet download bytes exactly matched their corresponding ZIP entries. The ZIP's manifest recorded `blue-ice`; extraction and CRC validation passed.
+
+The local preview relay remained unavailable, so these checks used the actual deployed Pages site. Pages artifact discovery initially raced the upload; the workflow now has explicit artifact-read permission and a bounded metadata wait before deployment. GitHub tests and the corrected deployment passed.

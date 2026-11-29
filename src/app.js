@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id), fields=[['grid','Grid size',65,257,2],[
 for(const[id,label,min,max,step]of fields){const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');Object.assign(i,{id,type:'number',min,max,step,value:id==='workers'?workerDefault():defaults[id],required:true});l.append(i);$('advanced').append(l);}
 function freshSeed(){const a=new Uint32Array(2);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(8,'0')).join('');}
 $('seed').value=freshSeed();$('new-seed').onclick=()=>{$('seed').value=freshSeed();$('fresh').checked=false;};$('seed').oninput=()=>$('fresh').checked=false;
-let current=null,controller=null,shown=0,busy=false;
+let current=null,controller=null,shown=0,busy=false,renderRevision=0;
+function clearGallery(){for(const c of $('gallery').querySelectorAll('canvas'))c.width=c.height=0;$('gallery').replaceChildren();}
 try{$('render-style').value=normalizeStyle(localStorage.getItem('snow-crystal-style'));}catch{}
 function updateComparison(){
  if(!current?.accepted.length)return;
@@ -16,21 +17,27 @@ function updateComparison(){
  }
 }
 $('style-comparison').ontoggle=updateComparison;
-$('render-style').onchange=()=>{
+$('render-style').onchange=async()=>{
  const style=normalizeStyle($('render-style').value);
  try{localStorage.setItem('snow-crystal-style',style);}catch{}
  if(!current)return;
- current.renderStyle=style;
- $('gallery').replaceChildren();current.accepted.forEach(addFlake);updateComparison();
+ const run=current,revision=++renderRevision;run.renderStyle=style;
+ clearGallery();$('gallery').setAttribute('aria-busy','true');
+ for(let i=0;i<run.accepted.length;i++){
+  if(revision!==renderRevision||run!==current)return;
+  addFlake(run.accepted[i],i);
+  if(i%4===3)await new Promise(resolve=>requestAnimationFrame(resolve));
+ }
+ if(revision===renderRevision){$('gallery').removeAttribute('aria-busy');updateComparison();}
 };
 function getSettings(){return {...Object.fromEntries(fields.filter(f=>f[0]!=='workers').map(([id])=>[id,Number($(id).value)])),randomize:$('randomize').checked};}
 function busyUI(value){busy=value;for(const el of $('controls').elements)el.disabled=value;$('cancel').disabled=false;$('cancel').hidden=!value;for(const id of['zip','sheet','replay'])$(id).disabled=value||!current?.accepted.length;}
-function addFlake(f,i){const fig=document.createElement('figure'),c=render(f.points,Math.min(512,current.settings.png),current.renderStyle),cap=document.createElement('figcaption'),label=document.createElement('span'),b=document.createElement('button');label.textContent=`${String(i+1).padStart(2,'0')} · ${f.seed}`;b.textContent='PNG';b.title=`Download snowflake ${i+1}`;b.onclick=async()=>download(await png(render(f.points,current.settings.png,current.renderStyle)),f.filename);cap.append(label,b);fig.append(c,cap);$('gallery').append(fig);}
+function addFlake(f,i){const fig=document.createElement('figure'),c=render(f.points,Math.min(current.requested>1?256:512,current.settings.png),current.renderStyle),cap=document.createElement('figcaption'),label=document.createElement('span'),b=document.createElement('button');label.textContent=`${String(i+1).padStart(2,'0')} · ${f.seed}`;b.textContent='PNG';b.title=`Download snowflake ${i+1}`;b.onclick=async()=>download(await png(render(f.points,current.settings.png,current.renderStyle)),f.filename);cap.append(label,b);fig.append(c,cap);$('gallery').append(fig);}
 async function generate(replay=null){
  if(busy)return;if(!replay&&!$('controls').reportValidity())return;
  const count=replay?.requested??Number($('count').value),settings=replay?.settings??getSettings();
  if(!replay&&$('fresh').checked)$('seed').value=freshSeed();const seed=replay?.seed??$('seed').value.trim();if(!seed)return;
- $('seed').value=seed;current={seed,settings,renderStyle:normalizeStyle($('render-style').value),accepted:[]};shown=0;$('style-comparison').hidden=true;$('comparison-canvases').replaceChildren();$('gallery').replaceChildren();$('gallery').classList.toggle('single',count===1);$('empty').hidden=true;$('progress').max=count;$('progress').value=0;$('result-title').textContent='Growing crystals…';$('used-seed').textContent=`Seed used: ${seed}`;controller=new AbortController();busyUI(true);
+ $('seed').value=seed;renderRevision++;current={seed,settings,requested:count,renderStyle:normalizeStyle($('render-style').value),accepted:[]};shown=0;$('style-comparison').hidden=true;$('comparison-canvases').replaceChildren();clearGallery();$('gallery').removeAttribute('aria-busy');$('gallery').classList.toggle('single',count===1);$('empty').hidden=true;$('progress').max=count;$('progress').value=0;$('result-title').textContent='Growing crystals…';$('used-seed').textContent=`Seed used: ${seed}`;controller=new AbortController();busyUI(true);
  try{
   const result=await runBatch({seed,count,settings,workers:Number($('workers').value),signal:controller.signal,onProgress:p=>{
    $('progress').value=p.accepted;$('status').textContent=`${p.accepted} / ${count} accepted · ${p.attempts} evaluated · ${p.rejected} rejected`;

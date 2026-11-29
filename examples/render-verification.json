@@ -1,0 +1,22 @@
+{
+  "sampleSeed": "winter-garden-2026",
+  "comparisonFlake": 47,
+  "comparisonCandidateIndex": 94,
+  "comparisonCandidateSeed": 2251775018,
+  "pngSize": 768,
+  "acceptedMasks": 64,
+  "styles": {
+    "classic": {
+      "elapsedMs": 10882.5,
+      "zipBytes": 5265174,
+      "files": 66
+    },
+    "blue-ice": {
+      "elapsedMs": 13779.5,
+      "zipBytes": 18008082,
+      "files": 66
+    }
+  },
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "passed": true
+}
