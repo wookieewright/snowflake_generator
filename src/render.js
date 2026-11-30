@@ -15,20 +15,24 @@ export function renderIce(points,size=768,style='classic') {
  const surface=canvas(size),s=surface.getContext('2d');
  // An opaque color plane is shaded first, then masked once. This preserves the
  // original antialiased alpha exactly, including one-cell tips and side branches.
- const light=s.createLinearGradient(size*.1,0,size*.85,size);
- light.addColorStop(0,'#f7fdff');light.addColorStop(.45,'#e7f6fe');light.addColorStop(1,'#c0deef');
+ // Keep a broad, pale face between the two directional bevel bands.
+ const light=s.createLinearGradient(0,0,size,size);
+ light.addColorStop(0,'#f1fbff');light.addColorStop(1,'#d8edf9');
  s.fillStyle=light;s.fillRect(0,0,size,size);
- const edge=canvas(size),e=edge.getContext('2d'),blur=Math.max(.6,size*.0035);
- e.fillStyle='#3489c7';e.fillRect(0,0,size,size);
- e.globalCompositeOperation='destination-out';e.filter=`blur(${blur}px)`;e.drawImage(mask,0,0);e.filter='none';
- s.globalAlpha=.42;s.drawImage(edge,0,0);
- // A second inverse mask, displaced down/right, lights the upper-left contours.
- // Both edge passes follow the actual branch geometry rather than a radial stamp.
- e.globalCompositeOperation='source-over';e.clearRect(0,0,size,size);
- e.fillStyle='#ffffff';e.fillRect(0,0,size,size);
- e.globalCompositeOperation='destination-out';e.filter=`blur(${blur*.55}px)`;
- e.drawImage(mask,blur*.8,blur*.8);e.filter='none';
- s.globalAlpha=.65;s.drawImage(edge,0,0);s.globalAlpha=1;
+ const edge=canvas(size),e=edge.getContext('2d');
+ // Opposing offsets expose the lower-right and upper-left contours. Width is
+ // proportional to output size (2.8 px at 256), so bands survive gallery scaling.
+ const bevel=size*.011,soften=Math.max(.35,size*.0007);
+ function band(color,offset,opacity){
+  e.globalCompositeOperation='source-over';e.clearRect(0,0,size,size);
+  e.fillStyle=color;e.fillRect(0,0,size,size);
+  e.globalCompositeOperation='destination-out';e.filter=`blur(${soften}px)`;
+  e.drawImage(mask,offset,offset);e.filter='none';
+  s.globalAlpha=opacity;s.drawImage(edge,0,0);
+ }
+ band('#438fc5',-bevel,.92); // Blue, lower-right-facing branch walls.
+ band('#ffffff',bevel*.6,.98); // Near-white upper-left; rescues the finest tips.
+ s.globalAlpha=1;
  s.globalCompositeOperation='destination-in';s.drawImage(mask,0,0);
  // Release temporary large buffers before another flake is rendered.
  mask.width=mask.height=edge.width=edge.height=0;

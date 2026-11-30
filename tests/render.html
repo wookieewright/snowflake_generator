@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Render verification · Snow Crystal Lab</title><link rel="stylesheet" href="../style.css?v=blue-ice-1"><style>main{max-width:1200px}h1{font:40px Georgia}pre{white-space:pre-wrap;font:14px/1.7 monospace}.test-actions{display:flex;flex-wrap:wrap;gap:12px}#comparison canvas{display:block;width:100%;height:auto}.style-pair{margin:24px 0}figure{margin:0}figcaption{padding:14px}a{color:var(--accent)}</style></head><body><main><a href="../">Back to generator</a><h1>Classic & Blue ice</h1><p>The same seeded crystal in both finishes. Run the checks to measure 64-flake exports and verify the ice masks.</p><div class="test-actions"><button id="run">Run render checks</button><button id="comparison-download" disabled>Download side-by-side PNG</button><button id="report-download" disabled>Download verification JSON</button></div><pre id="log" role="status" aria-live="polite">Ready.</pre><div id="comparison"></div></main><script type="module">
-import {render,renderIce,contactSheet,png,download} from '../src/render.js?v=blue-ice-1';
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Render verification · Snow Crystal Lab</title><link rel="stylesheet" href="../style.css?v=blue-ice-1"><style>main{max-width:1200px}h1{font:40px Georgia}pre{white-space:pre-wrap;font:14px/1.7 monospace}.test-actions{display:flex;flex-wrap:wrap;gap:12px}#comparison canvas{display:block;width:100%;height:auto}.style-pair{margin:24px 0}figure{margin:0}figcaption{padding:14px}a{color:var(--accent)}</style></head><body><main><a href="../">Back to generator</a><h1>Classic & Blue ice</h1><p>The same seeded crystal in both finishes. Run the checks to measure 64-flake exports and verify the ice masks.</p><div class="test-actions"><button id="run">Run render checks</button><button id="comparison-download" disabled>Download side-by-side PNG</button><button id="report-download" disabled>Download verification JSON</button></div><div id="comparison"></div><section id="size-checks"></section><pre id="log" role="status" aria-live="polite">Ready.</pre></main><script type="module">
+import {render,renderIce,contactSheet,png,download} from '../src/render.js?v=blue-ice-3';
 import {runBatch,manifest} from '../src/run.js?v=blue-ice-1';import {defaults} from '../src/model.js';import {signature,closest} from '../src/shape.js';import {zip} from '../src/zip.js';
 const $=id=>document.getElementById(id),out=x=>{$('log').textContent+=x+'\n';},assert=(v,msg)=>{if(!v)throw Error(msg);out('PASS '+msg);};
 let comparison,report;
@@ -13,7 +13,7 @@ $('run').onclick=async()=>{$('run').disabled=true;$('log').textContent='';try{
  }
  const chosen=flakes[46],points=chosen.points;
  // Alpha equality verifies silhouette coverage, not merely unchanged point data.
- for(const size of [128,256,768])for(const p of [points,[[0,0],[1,0],[2,0],[3,0],[4,0],[3,1],[3,2]]]){
+ for(const size of [128,256,512,768])for(const p of [points,flakes[2].points,[[0,0],[1,0],[2,0],[3,0],[4,0],[3,1],[3,2]]]){
   const a=renderIce(p,size,'classic'),b=renderIce(p,size,'blue-ice'),ap=a.getContext('2d').getImageData(0,0,size,size).data,bp=b.getContext('2d').getImageData(0,0,size,size).data;
   let diff=0,colors=0;for(let i=0;i<ap.length;i+=4){if(ap[i+3]!==bp[i+3])diff++;if(ap[i]!==bp[i]||ap[i+1]!==bp[i+1]||ap[i+2]!==bp[i+2])colors++;}
   assert(diff===0&&colors>0,'identical alpha, different color at '+size+'px ('+p.length+' cells)');a.width=b.width=0;
@@ -21,7 +21,13 @@ $('run').onclick=async()=>{$('run').disabled=true;$('log').textContent='';try{
  comparison=document.createElement('canvas');comparison.width=1536;comparison.height=820;const ctx=comparison.getContext('2d');ctx.fillStyle='#102330';ctx.fillRect(0,0,1536,820);
  for(const [i,style]of ['classic','blue-ice'].entries()){ctx.drawImage(render(points,768,style),i*768,0);ctx.fillStyle='#b7d5e1';ctx.font='20px system-ui';ctx.fillText(style==='classic'?'Classic':'Blue ice',i*768+30,795);}
  $('comparison').replaceChildren(comparison);out('Comparison: winter-garden-2026 · accepted flake 47 · candidate '+chosen.index+' · numeric seed '+chosen.seed);
- report={sampleSeed:sample.runSeed,comparisonFlake:47,comparisonCandidateIndex:chosen.index,comparisonCandidateSeed:chosen.seed,pngSize:768,acceptedMasks:64,styles:{},userAgent:navigator.userAgent};
+ const panels=$('size-checks');panels.replaceChildren();
+ for(const [name,f]of [['Thin dendrite',chosen],['Broader crystal',flakes[2]]]){
+  const title=document.createElement('h2');title.textContent=name+' · same seed, mask and framing';panels.append(title);
+  const pair=document.createElement('div');pair.className='style-pair';
+  for(const style of ['classic','blue-ice']){const fig=document.createElement('figure'),c=render(f.points,512,style),cap=document.createElement('figcaption');c.setAttribute('role','img');c.setAttribute('aria-label',name+' '+style);cap.textContent=style==='classic'?'Classic':'Blue ice';fig.append(c,cap);pair.append(fig);}panels.append(pair);
+ }
+ report={finishVersion:'directional-bevel-v2',sampleSeed:sample.runSeed,comparisonFlake:47,comparisonCandidateIndex:chosen.index,comparisonCandidateSeed:chosen.seed,pngSize:768,acceptedMasks:64,styles:{},userAgent:navigator.userAgent};
  for(const style of ['classic','blue-ice']){
   out('Exporting 64 × 768px PNGs + contact sheet + manifest: '+style+'…');await new Promise(r=>requestAnimationFrame(r));
   const started=performance.now(),files=[];

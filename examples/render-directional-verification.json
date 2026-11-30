@@ -1,0 +1,31 @@
+{
+  "finishVersion": "directional-bevel-v2",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "desktop": 1280,
+    "mobile": 390
+  },
+  "restyle": {
+    "blue-ice": {
+      "elapsedMs": 6111,
+      "flakes": 64
+    },
+    "classic": {
+      "elapsedMs": 5330,
+      "flakes": 64
+    }
+  },
+  "exports": {
+    "previous": {
+      "elapsedMs": 78222.59999999963,
+      "zipBytes": 18008082,
+      "files": 66
+    },
+    "revised": {
+      "elapsedMs": 77678.39999999944,
+      "zipBytes": 16141022,
+      "files": 66
+    }
+  },
+  "passed": true
+}

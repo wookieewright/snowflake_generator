@@ -73,3 +73,30 @@ Generator UI checks: generated seed `blue-ice-finish`, switched its completed re
 The local preview relay remained unavailable, so these checks used the actual deployed Pages site. Pages artifact discovery initially raced the upload; the workflow now has explicit artifact-read permission and a bounded metadata wait before deployment. GitHub tests and the corrected deployment passed.
 
 Final live-batch UI check: replayed `winter-garden-2026` to **64 accepted flakes, 144 attempts, 80 rejected**. All gallery thumbnails use 256 px rendering for batches; the single-flake preview and inline comparison keep 512 px rendering. Switched the completed 64-flake gallery to Classic and back to Blue ice: each redraw finished with 64 cards and unchanged run status. Redraws yield after each group of four to keep controls responsive. A downloaded live 64-flake ZIP passed CRC validation, contained 66 files, and matched every saved candidate index, seed and closest-match score from the original batch. Browser control round trips were about 5.4 seconds per 64-card style change; this includes automation overhead and is separate from the PNG export benchmark above.
+
+## Directional Blue ice refinement (2026-11-30)
+
+The original saved comparison and the main-page snowflake glyph were opened before editing. The former only showed a mild color shift. The revised `renderIce()` keeps the exact same geometry, framing, background and final alpha clip, but creates two clearly separated bevel bands from opposite mask offsets. A mask shifted up/left exposes the lower-right blue wall; a mask shifted down/right exposes the upper-left white edge. The blue offset is 1.1% of output width; the white offset is 60% of that. The shadow is now a high-contrast blue at 92% opacity, with only a small blur to soften transitions. Wider branches retain pale faces; the final white pass keeps thin tips bright.
+
+Verification used a separate headless Chromium project test with the actual site HTML, scripts, workers, Canvas renderer and export functions. Local files were fulfilled at an isolated test origin without starting a preview server. Shared desktop control was unavailable in this turn. The screenshots are browser captures of the actual on-page canvases, not mockups or image-editor composites.
+
+Visually inspected at 1280 px desktop and 390 px mobile viewport widths:
+
+- Existing comparison fixture: `winter-garden-2026`, accepted flake 47, candidate index 94, numeric seed 2251775018. `examples/render-comparison.png` is its revised 1536 × 820 Canvas PNG. The prior PNG is retained as `examples/render-comparison-before.png`.
+- `examples/render-comparison-page.png`: screenshot of that fixture displayed on the browser test page, with identical left/right framing and size.
+- `examples/render-desktop-checks.png` and `examples/render-mobile-checks.png`: the thin dendrite and broader accepted flake 3 in both finishes. The blue and white bands remain visible at native display size; broad faces remain pale and fine branches remain legible.
+- `examples/render-generator-comparison.png` and `examples/render-generator-mobile.png`: screenshots of the existing generator's inline comparison, using the first accepted flake from the same run seed. No alternate renderer is used.
+
+Assertions passed:
+
+- Exact pre-background ice alpha equality at 128, 256, 512 and 768 px on the dendrite, broader crystal and seven-cell narrow-tip fixture.
+- All 64 earlier-match indices and IoU scores agree with the saved manifest.
+- All raw masks remain unchanged after rendering and exporting.
+- Seed replay and accepted order agree between one-worker and four-worker runs.
+- The actual generator accepted 64 flakes from `winter-garden-2026`; switching to Blue ice, Classic and back retained the same run, simulation elapsed time, masks, seeds, attempts and scores.
+- The downloaded live Blue ice ZIP contains 66 files and passes CRC validation. Its candidate indices, seeds and closest-match scores match the saved batch exactly.
+- All eight Node checks still pass. The Classic branch and growth/comparison modules were not changed.
+
+Same-browser export comparison (`examples/render-directional-verification.json`): with the actual 64-flake gallery resident, the previous finish took **78,222.6 ms** and the revised finish took **77,678.4 ms** to render/encode 64 individual 768 px PNGs, a contact sheet and manifest, and assemble the 66-file ZIP. That is a **0.7% difference**, within normal single-run variation: no material performance regression. ZIP size fell from **18,008,082** to **16,141,022 bytes** (about 10.4%). Both variants ran sequentially in the same headless browser, using the previous renderer from commit `3cd69de` as the baseline. These resident-gallery timings are not directly comparable with the earlier shared-browser measurement.
+
+The separate, lighter standalone renderer-page check measured Classic at **11,038.1 ms** and revised Blue ice at **12,283.4 ms**. Its results are saved in `examples/render-verification.json`; the different browser context/setup explains why it should not be mixed with the resident-gallery before/after comparison. No cross-device timing guarantee is implied.
