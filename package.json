@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/model.test.js && node tests/run.test.js"
+    "test": "node tests/model.test.js && node tests/run.test.js && node tests/ice-facets.test.js"
   }
 }

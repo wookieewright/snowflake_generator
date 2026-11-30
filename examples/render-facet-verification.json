@@ -1,0 +1,40 @@
+{
+  "finishVersion": "faceted-height-v3",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "desktop": 1280,
+    "mobile": 390
+  },
+  "restyle": {
+    "blue-ice": {
+      "elapsedMs": 5223,
+      "flakes": 64
+    },
+    "classic": {
+      "elapsedMs": 5223,
+      "flakes": 64
+    }
+  },
+  "exports": {},
+  "collectionExportMs": 71377,
+  "passed": true,
+  "restyleTimingNote": "Last measured switch after the initial color fields were cached; no regeneration.",
+  "checks": {
+    "sameSeedMaskForBeforeAfter": true,
+    "alphaEqualitySizes": [
+      128,
+      256,
+      512,
+      768
+    ],
+    "fixtures": [
+      "thin dendrite",
+      "broad crystal",
+      "narrow seven-cell mask"
+    ],
+    "all64UniquenessScoresMatch": true,
+    "individualPngMatchesZipBytes": true,
+    "contactSheetMatchesZipBytes": true,
+    "archiveCrcValid": true
+  }
+}

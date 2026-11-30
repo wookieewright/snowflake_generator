@@ -1,0 +1,13 @@
+{
+  "sourceUrl": "https://wookieewright.github.io/snowflake_generator/",
+  "sourceElement": "#empty .crystal, above A little order. A little chance.",
+  "capture": "blue-ice-target.png",
+  "deviceScaleFactor": 2,
+  "sampledDominantColors": [
+    {"hex": "#95c7ec", "rgb": [149,199,236], "pixelCount": 18488},
+    {"hex": "#afe3ff", "rgb": [175,227,255], "pixelCount": 8099},
+    {"hex": "#fefefe", "rgb": [254,254,254], "pixelCount": 2140}
+  ],
+  "renderPalette": {"shadow": "#76aed5", "blue": "#95c7ec", "light": "#afe3ff", "bevel": "#d4efff", "ridge": "#fefefe"},
+  "notes": "Blue, light and ridge are exact samples. Bevel is a sampled pale transition; shadow is a darker derived extension for face orientation. Counts exclude dark background."
+}

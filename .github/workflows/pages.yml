@@ -30,7 +30,8 @@ jobs:
           cp -r src assets _site/
           mkdir _site/tests _site/examples
           cp tests/render.html _site/tests/
-          cp examples/*.json examples/render-*.png _site/examples/
+          cp -r tests/fixtures _site/tests/
+          cp examples/*.json examples/render-*.png examples/blue-ice-*.png _site/examples/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

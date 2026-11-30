@@ -20,11 +20,11 @@ const root=path.resolve(__dirname,'..');
  await page.waitForFunction(()=>window.lastRun?.accepted.length===64,{},{timeout:180000});
  assert.equal(await page.locator('#gallery figure').count(),64);
  const initial=await page.evaluate(()=>JSON.stringify({seed:lastRun.seed,elapsed:lastRun.elapsedMs,attempts:lastRun.attempts,accepted:lastRun.accepted.map(({points,seed,index,closestMatch})=>({points,seed,index,closestMatch}))}));
- const report={finishVersion:'directional-bevel-v2',browser:await browser.version(),viewport:{desktop:1280,mobile:390},restyle:{},exports:{}};
+ const report={finishVersion:'faceted-height-v3',browser:await browser.version(),viewport:{desktop:1280,mobile:390},restyle:{},restylePasses:[],exports:{}};
  for(const style of ['blue-ice','classic','blue-ice']){
   const start=Date.now();await page.getByRole('combobox',{name:'Render style',exact:true}).selectOption(style);
   await page.waitForFunction(()=>!document.querySelector('#gallery').hasAttribute('aria-busy')&&document.querySelectorAll('#gallery figure').length===64,{},{timeout:60000});
-  report.restyle[style]={elapsedMs:Date.now()-start,flakes:64};
+  report.restyle[style]={elapsedMs:Date.now()-start,flakes:64};report.restylePasses.push({style,...report.restyle[style]});
   assert.equal(await page.evaluate(()=>JSON.stringify({seed:lastRun.seed,elapsed:lastRun.elapsedMs,attempts:lastRun.attempts,accepted:lastRun.accepted.map(({points,seed,index,closestMatch})=>({points,seed,index,closestMatch}))})),initial);
  }
  console.log('PASS live 64-flake restyling, same run, masks and uniqueness');
@@ -33,12 +33,14 @@ const root=path.resolve(__dirname,'..');
  await page.setViewportSize({width:390,height:844});
  await page.locator('#style-comparison').screenshot({path:path.join(root,'examples/render-generator-mobile.png')});
  await page.setViewportSize({width:1280,height:900});
- const download=page.waitForEvent('download',{timeout:180000});await page.getByRole('button',{name:'Download collection ZIP',exact:true}).click();await(await download).saveAs(path.join(root,'examples/render-live-batch.zip'));
+ const individual=page.waitForEvent('download',{timeout:180000});await page.getByRole('button',{name:'PNG',exact:true}).first().click();await(await individual).saveAs(path.join(root,'examples/render-individual.png'));
+ const sheetDownload=page.waitForEvent('download',{timeout:180000});await page.getByRole('button',{name:'Contact sheet PNG',exact:true}).click();await(await sheetDownload).saveAs(path.join(root,'examples/render-live-contact-sheet.png'));
+ const exportStart=Date.now();const download=page.waitForEvent('download',{timeout:180000});await page.getByRole('button',{name:'Download collection ZIP',exact:true}).click();await(await download).saveAs(path.join(root,'examples/render-live-batch.zip'));report.collectionExportMs=Date.now()-exportStart;
  // Repeatable 64-flake benchmark, same browser, no simultaneous UI screenshot work.
- const variants=process.env.SNOW_BASELINE_RENDER?['previous','revised']:['revised'];
+ const variants=process.env.SNOW_SKIP_BENCHMARK?[]:process.env.SNOW_BASELINE_RENDER?['previous','revised']:['revised'];
  for(const variant of variants){
   report.exports[variant]=await page.evaluate(async variant=>{
-   const renderer=await import(variant==='previous'?'/src/render-before.js':'/src/render.js?v=blue-ice-3');
+   const renderer=await import(variant==='previous'?'/src/render-before.js':'/src/render.js?v=blue-ice-4');
    const {zip}=await import('/src/zip.js');
    const [flakes,meta]=await Promise.all([fetch('/examples/masks.json').then(r=>r.json()),fetch('/examples/manifest.json').then(r=>r.json())]);
    const start=performance.now(),files=[];
@@ -52,6 +54,6 @@ const root=path.resolve(__dirname,'..');
   console.log(variant,report.exports[variant]);
  }
  assert.deepEqual(errors,[]);report.passed=true;
- fs.writeFileSync(path.join(root,'examples/render-directional-verification.json'),JSON.stringify(report,null,2)+'\n');
+ fs.writeFileSync(path.join(root,'examples/render-facet-verification.json'),JSON.stringify(report,null,2)+'\n');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
